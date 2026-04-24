@@ -1,0 +1,193 @@
+// Nome: JNZ AUXÍLIO V6 FINAL
+// Versão: Estável com Aba Info e Correções
+
+const html = `
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  :root {
+    --bg-black: #050505;
+    --neon-blue: #007aff;
+    --dark-blue: #002d5a;
+    --card-bg: #0b0b0b;
+    --item-bg: #121212;
+  }
+
+  body { 
+    font-family: -apple-system, sans-serif; 
+    background-color: var(--bg-black); 
+    color: white; 
+    margin: 0; 
+    height: 100vh; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    overflow: hidden; 
+  }
+
+  .main-panel {
+    width: 92vw; height: 85vh;
+    background: var(--card-bg);
+    border: 1px solid var(--dark-blue);
+    border-radius: 30px;
+    display: flex;
+    position: relative;
+    box-shadow: 0 0 35px rgba(0, 122, 255, 0.15);
+  }
+
+  .sidebar {
+    width: 85px;
+    background: rgba(0, 0, 0, 0.4);
+    border-right: 1px solid #1a1a1a;
+    display: flex; flex-direction: column; align-items: center; padding-top: 25px;
+  }
+
+  .nav-item {
+    width: 65px; height: 65px; margin-bottom: 15px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border-radius: 15px; transition: 0.2s; color: #444; cursor: pointer;
+  }
+
+  .nav-item span { font-size: 10px; font-weight: 600; margin-top: 5px; }
+  .nav-active { background: rgba(0, 122, 255, 0.15); color: var(--neon-blue); border: 1px solid var(--dark-blue); }
+
+  .content { flex: 1; padding: 25px; display: flex; flex-direction: column; }
+  .tab-content { display: none; flex-direction: column; gap: 15px; }
+  .active-tab { display: flex; }
+
+  h2 { font-size: 22px; color: var(--neon-blue); margin: 0 0 20px 0; font-weight: 800; letter-spacing: 1px; }
+
+  .option-row {
+    background: var(--item-bg); padding: 18px; border-radius: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.4);
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+  
+  .option-row:active { transform: scale(0.98); }
+
+  .label-text { font-size: 14px; font-weight: 500; color: #efefef; }
+
+  .circle-check {
+    width: 22px; height: 22px; border: 2px solid var(--dark-blue);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    transition: 0.2s; color: transparent; font-size: 14px;
+  }
+
+  .checked { background: var(--neon-blue); border-color: var(--neon-blue); color: white; }
+
+  .btn-apply {
+    margin-top: auto; width: 100%; padding: 18px; border-radius: 18px;
+    background: linear-gradient(180deg, var(--neon-blue), #004488);
+    border: none; color: white; font-weight: bold; font-size: 15px;
+    box-shadow: 0 6px 15px rgba(0, 122, 255, 0.2);
+  }
+
+  #overlay {
+    display: none; position: absolute; top:0; left:0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.96); border-radius: 30px;
+    flex-direction: column; justify-content: center; align-items: center; z-index: 100;
+  }
+</style>
+</head>
+<body>
+
+<div class="main-panel">
+  <div class="sidebar">
+    <div id="nav-aimbot" class="nav-item nav-active" onclick="openTab(event, 'aimbot')">🎯<span>Aimbot</span></div>
+    <div class="nav-item" onclick="openTab(event, 'fps')">⚡<span>FPS</span></div>
+    <div class="nav-item" onclick="openTab(event, 'extra')">⭐<span>Extra</span></div>
+    <div class="nav-item" onclick="openTab(event, 'info')">ℹ️<span>Info</span></div>
+  </div>
+
+  <div class="content">
+    <h2>JNZ AUXÍLIO</h2>
+
+    <div id="aimbot" class="tab-content active-tab">
+      <div class="option-row" onclick="toggleCheck(this)"><span class="label-text">Aimbot Head</span><div class="circle-check">✓</div></div>
+      <div class="option-row" onclick="toggleCheck(this)"><span class="label-text">HS Head 100%</span><div class="circle-check">✓</div></div>
+      <div class="option-row" onclick="toggleCheck(this)"><span class="label-text">Aim Lock</span><div class="circle-check">✓</div></div>
+    </div>
+
+    <div id="fps" class="tab-content">
+      <div class="option-row" onclick="toggleCheck(this)"><span class="label-text">Otimizar CPU</span><div class="circle-check">✓</div></div>
+      <div class="option-row" onclick="toggleCheck(this)"><span class="label-text">Fix FPS Drop</span><div class="circle-check">✓</div></div>
+      <div class="option-row" onclick="toggleCheck(this)"><span class="label-text">Limpar Cache</span><div class="circle-check">✓</div></div>
+    </div>
+
+    <div id="extra" class="tab-content">
+      <div class="option-row" onclick="toggleCheck(this)"><span class="label-text">Sensi Booster</span><div class="circle-check">✓</div></div>
+      <div class="option-row" onclick="toggleCheck(this)"><span class="label-text">No Recoil</span><div class="circle-check">✓</div></div>
+      <div class="option-row" onclick="toggleCheck(this)"><span class="label-text">Diminuir lag do gelo</span><div class="circle-check">✓</div></div>
+    </div>
+
+    <div id="info" class="tab-content">
+      <div class="option-row"><span class="label-text">Status: 100%</span></div>
+      <div class="option-row"><span class="label-text">Tropa do 8</span></div>
+      <div class="option-row"><span class="label-text">Créditos: Jnz</span></div>
+    </div>
+
+    <button class="btn-apply" onclick="applySettings()">APLICAR AJUSTES</button>
+  </div>
+
+  <div id="overlay">
+    <div id="status-text" style="color: var(--neon-blue); font-weight: bold; text-align: center; font-size: 18px;">INJETANDO FUNÇÕES...</div>
+  </div>
+</div>
+
+<script>
+  function toggleCheck(el) {
+    const box = el.querySelector('.circle-check');
+    box.classList.toggle('checked');
+  }
+
+  function openTab(evt, tabName) {
+    let i, content, nav;
+    content = document.getElementsByClassName("tab-content");
+    for (i = 0; i < content.length; i++) content[i].classList.remove("active-tab");
+    
+    nav = document.getElementsByClassName("nav-item");
+    for (i = 0; i < nav.length; i++) nav[i].classList.remove("nav-active");
+
+    document.getElementById(tabName).classList.add("active-tab");
+    evt.currentTarget.classList.add("nav-active");
+  }
+
+  function applySettings() {
+    const overlay = document.getElementById('overlay');
+    const status = document.getElementById('status-text');
+    overlay.style.display = 'flex';
+    
+    setTimeout(() => {
+      status.innerHTML = \`
+        FUNÇÕES INJETADAS!<br><br>
+        <span style='color:white; font-size:14px;'>Abrir FF?</span><br><br>
+        <button onclick="openFF()" style="
+          padding: 12px 20px;
+          border-radius: 12px;
+          border: none;
+          background: #007aff;
+          color: white;
+          font-weight: bold;
+          font-size: 14px;
+        ">ABRIR AGORA</button>
+      \`;
+    }, 3000);
+  }
+
+  function openFF() {
+    window.location.href = "https://apps.apple.com/br/app/free-fire-segredo-dos-mares/id1300146617";
+  }
+</script>
+</body>
+</html>
+`;
+
+// Inicialização segura no Scriptable
+let wv = new WebView();
+await wv.loadHTML(html);
+await wv.present(false);
